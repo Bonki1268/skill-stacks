@@ -17,14 +17,6 @@ settings:
 
 skills:
   # ---- own：自己寫的 ----
-  character-sheet-prompt:
-    summary: 把角色外貌和畫風轉成「角色設計圖」提示詞：多角度全身、表情特寫、純白背景
-    source: own
-    targets: [claude-ai]
-  storyboard-prompt:
-    summary: 把角色、場景和劇情拆成 6 到 8 格分鏡，每格附繪圖提示詞、圖說和對白
-    source: own
-    targets: [claude-ai]
 
   # ---- third-party：網路上抓的 ----
   archify:

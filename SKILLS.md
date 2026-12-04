@@ -2,14 +2,12 @@
 
 <!-- 這個檔案由 bin/catalog.sh 從 skills.yaml 產生，不要手動修改。 -->
 
-倉庫目前管理 12 個 skill：自己寫的 2 個，網路上抓的 10 個。
+倉庫目前管理 10 個 skill：自己寫的 0 個，網路上抓的 10 個。
 
 ## 自己寫的（own）
 
 | Skill | 用途 | 安裝到 |
 |---|---|---|
-| [character-sheet-prompt](skills/own/character-sheet-prompt/SKILL.md) | 把角色外貌和畫風轉成「角色設計圖」提示詞：多角度全身、表情特寫、純白背景 | claude.ai |
-| [storyboard-prompt](skills/own/storyboard-prompt/SKILL.md) | 把角色、場景和劇情拆成 6 到 8 格分鏡，每格附繪圖提示詞、圖說和對白 | claude.ai |
 
 ## 網路上抓的（third-party）
 
