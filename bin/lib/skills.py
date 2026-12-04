@@ -172,8 +172,14 @@ def validate():
                 if fm.get("name") and fm["name"] != name:
                     err(f"{name}: SKILL.md 的 name 是 {fm['name']!r}，要跟資料夾名稱一樣")
 
+        allowed = set(meta.get("allow_abs_paths") or [])
+        for rel in allowed:
+            if not (path / rel).is_file():
+                err(f"{name}: allow_abs_paths 裡的 {rel} 不存在")
         for f in iter_files(path):
             if f.suffix.lower() not in TEXT_SUFFIXES:
+                continue
+            if f.relative_to(path).as_posix() in allowed:
                 continue
             try:
                 lines = f.read_text(encoding="utf-8").splitlines()

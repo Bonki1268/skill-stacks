@@ -8,6 +8,7 @@
 #
 # source：own（自己寫的，放 skills/own/）或 third-party（網路上抓的，放 skills/third-party/）
 # upstream：third-party 一定要寫原始來源
+# allow_abs_paths：（選填）列出可以出現絕對路徑的檔案，路徑相對於 skill 資料夾
 # summary：一句話說明用途，會寫進 SKILLS.md（給人看的清單，由 bin/catalog.sh 產生）
 
 settings:
@@ -31,20 +32,10 @@ skills:
     source: third-party
     targets: [claude-code, codex]    # 要跑本機腳本，不上 claude.ai
     upstream: https://github.com/tt-a1i/archify
-  design:
-    summary: 綜合設計：品牌識別、Logo、企業識別、簡報、橫幅、圖示
-    source: third-party
-    targets: [claude-ai, codex]      # Claude Code 靠 claude.ai 同步
-    upstream: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
   ui-ux-pro-max:
     summary: UI/UX 設計知識庫：風格、配色、字型、無障礙、各種前端技術
     source: third-party
     targets: [claude-ai, codex]      # 取代 claude.ai 上的舊同步版
-    upstream: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
-  banner-design:
-    summary: 社群、廣告、網站首圖、印刷用的橫幅設計
-    source: third-party
-    targets: [claude-code, codex]
     upstream: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
   brand:
     summary: 品牌語氣、視覺識別、品牌規範檢查
@@ -81,3 +72,12 @@ skills:
     source: third-party
     targets: [claude-ai]
     upstream: https://github.com/Nanako0129/sepia
+  design-taste-frontend:
+    summary: 給網站設計美術方向和參考圖，做完用瀏覽器檢查成品（taste-skill，需 Node 22+ 和 Chrome）
+    source: third-party
+    targets: [claude-code, codex]    # 要跑 Node 腳本和 Chrome，不上 claude.ai
+    upstream: https://github.com/Leonxlnx/taste-skill
+    allow_abs_paths:                 # 只是說明文字或註解裡提到路徑，不影響執行
+      - references/gate.md
+      - scripts/shoot.mjs
+      - scripts/consistency.mjs
