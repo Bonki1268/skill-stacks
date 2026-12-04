@@ -15,6 +15,7 @@ SKILLS_DIR = ROOT / "skills"
 SOURCES = ("own", "third-party")
 TARGETS = ("claude-ai", "claude-code", "codex")
 ABS_PATH = re.compile(r"~/\.(claude|codex|agents)\b|/Users/[a-z]|/home/[a-z]", re.IGNORECASE)
+URL = re.compile(r"[a-z][a-z0-9+.-]*://\S+", re.IGNORECASE)  # 網址裡的 /users/ 不是本機路徑
 TEXT_SUFFIXES = {".md", ".py", ".sh", ".js", ".mjs", ".cjs", ".ts", ".json", ".yaml", ".yml", ".txt", ".toml", ".html", ".css"}
 IGNORED_NAMES = {".DS_Store", ".gitkeep", "__pycache__", "node_modules"}
 
@@ -186,7 +187,7 @@ def validate():
             except UnicodeDecodeError:
                 continue
             for i, line in enumerate(lines, 1):
-                m = ABS_PATH.search(line)
+                m = ABS_PATH.search(URL.sub("", line))
                 if m:
                     err(f"{name}: {f.relative_to(ROOT)}:{i} 有絕對路徑 {m.group(0)!r}，請改成相對路徑")
 

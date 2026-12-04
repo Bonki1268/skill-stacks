@@ -37,17 +37,24 @@ Playbook 在這個檔案旁邊的 `playbooks/` 資料夾，原則在 `principles
 - 方向有兩種以上合理的選擇，而使用者沒指定 → 做 2 到 3 個方向並排給使用者挑，不要只交一個。
 - 要查配色、字型、風格、UX 準則 → `ui-ux-pro-max`。
 - 從主題推導美術方向 → `anything-frontend-art-direction`。
-- 整個網站或 landing page → `design-taste-frontend`，由它主導並驗收。
+- 公司、產品、店家網站，而且沒指定風格 → `design-taste-frontend` 主導並驗收；個人頁、作品集或已選好風格 → 只用它的圖示、動態和截圖工具（見 `playbooks/new-site.md`）。
 - 用 shadcn/ui 或 Tailwind 實作 → `ui-styling`。
 - 品牌語氣、識別 → `brand`；token 和元件規格 → `design-system`。
-- 介面上的文案、簡報文字 → 用 `sepia` 去掉 AI 腔（英文技術文件可改用 `pstack:unslop`）。
+- 介面上的文案、簡報文字 → 用 `sepia` 去掉 AI 腔（英文技術文件可改用 `pstack:unslop`）。文案還是佔位內容時跳過，寫 `skip: 佔位內容`，等有真實文字再做。
+- 整個網站交給 `design-taste-frontend` 之前，先看 `playbooks/new-site.md` 的路線判斷：它會自己抽籤決定配色和版型，使用者選好的方向不能被蓋掉。
 - 需要照片風格或 AI 繪圖 → `comfy-cloud` 的指令；用程式畫得出來的海報、圖形 → `canvas-design`。
 - 指定的 skill 沒裝或找不到 → 說一聲，然後用 `principles.md` 和自己的判斷繼續，不要停下來。
 
 ## 驗收
 
-- 網頁和介面：在瀏覽器實際打開，截寬螢幕（約 1440px）和手機（約 390px）兩張圖，自己看過再交。可用 `design-taste-frontend` 的檢查腳本、Claude in Chrome，或 `run` skill。
-- 每張截圖檢查：文字有沒有溢出或被裁掉、對比夠不夠、點擊目標夠不夠大、版面在手機上有沒有破掉。
+- 網頁和介面：在瀏覽器實際打開，截寬螢幕（1440px）、手機（390px）、最窄手機（320px）三張整頁圖，自己逐張看過再交。
+- 手機截圖：headless Chrome 的視窗有最小寬度，直接開小視窗會被裁掉。用 `design-taste-frontend` 的 `scripts/shoot.mjs`，或把頁面放進指定寬度的 iframe 再截。截完先確認圖的寬度對不對。
+- 每張截圖檢查：
+  - 文字有沒有溢出或被裁掉，320px 有沒有出現橫向捲軸
+  - 對比夠不夠、點擊目標夠不夠大、版面在手機上有沒有破掉
+  - 圖示和 Logo 在深色、淺色背景上都看得到（深色圖示放在深色背景上最常漏掉）
+  - 中文、日文不會在名字或詞語中間斷行；需要時用 `word-break: keep-all`
+- 自動檢查工具（例如 gate）通過不代表沒問題，一定要用眼睛看截圖。工具的修正輪數用完時，之後的修正用截圖驗收。
 - 簡報、海報、圖表：輸出成檔案或圖片，打開來看過。
 - 截圖做不到時，回覆裡寫明「未在畫面上驗收」和原因，不要說已完成。
 
