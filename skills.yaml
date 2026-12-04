@@ -8,6 +8,7 @@
 #
 # source：own（自己寫的，放 skills/own/）或 third-party（網路上抓的，放 skills/third-party/）
 # upstream：third-party 一定要寫原始來源
+# summary：一句話說明用途，會寫進 SKILLS.md（給人看的清單，由 bin/catalog.sh 產生）
 
 settings:
   claude_code_dir: ~/.claude/skills
@@ -16,42 +17,52 @@ settings:
 skills:
   # ---- own：自己寫的 ----
   character-sheet-prompt:
+    summary: 把角色外貌和畫風轉成「角色設計圖」提示詞：多角度全身、表情特寫、純白背景
     source: own
     targets: [claude-ai]
   storyboard-prompt:
+    summary: 把角色、場景和劇情拆成 6 到 8 格分鏡，每格附繪圖提示詞、圖說和對白
     source: own
     targets: [claude-ai]
 
   # ---- third-party：網路上抓的 ----
   archify:
+    summary: 畫架構圖、流程圖、時序圖、資料流程圖，輸出成可互動的 HTML
     source: third-party
     targets: [claude-code, codex]    # 要跑本機腳本，不上 claude.ai
     upstream: https://github.com/tt-a1i/archify
   design:
+    summary: 綜合設計：品牌識別、Logo、企業識別、簡報、橫幅、圖示
     source: third-party
     targets: [claude-ai, codex]      # Claude Code 靠 claude.ai 同步
     upstream: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
   ui-ux-pro-max:
+    summary: UI/UX 設計知識庫：風格、配色、字型、無障礙、各種前端技術
     source: third-party
     targets: [claude-ai, codex]      # 取代 claude.ai 上的舊同步版
     upstream: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
   banner-design:
+    summary: 社群、廣告、網站首圖、印刷用的橫幅設計
     source: third-party
     targets: [claude-code, codex]
     upstream: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
   brand:
+    summary: 品牌語氣、視覺識別、品牌規範檢查
     source: third-party
     targets: [claude-code, codex]
     upstream: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
   design-system:
+    summary: 設計 token 架構、元件規格、簡報產生
     source: third-party
     targets: [claude-code, codex]
     upstream: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
   slides:
+    summary: 用 Chart.js 做 HTML 簡報，附文案公式和版型
     source: third-party
     targets: [claude-code, codex]
     upstream: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
   ui-styling:
+    summary: 用 shadcn/ui 和 Tailwind 做介面
     source: third-party
     targets: [claude-code, codex]
     upstream: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill

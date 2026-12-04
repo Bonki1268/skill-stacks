@@ -6,14 +6,16 @@
 
 - `skills/own/`：自己寫的 skill
 - `skills/third-party/`：網路上抓的 skill（保留原 LICENSE，`skills.yaml` 一定要寫 `upstream`）
-- `skills.yaml`：每個 skill 的來源和要裝到哪些平台
+- `skills.yaml`：每個 skill 的來源、用途和要裝到哪些平台
+- [`SKILLS.md`](SKILLS.md)：給人看的 skill 清單，由 `skills.yaml` 自動產生，不要手動改
 
 ## 指令
 
 | 指令 | 用途 |
 |---|---|
 | `bin/validate.sh` | 檢查格式（push 或開 PR 時 Actions 也會跑） |
-| `bin/install.sh [--dry-run]` | 在本機建捷徑到 Claude Code / Codex |
+| `bin/catalog.sh [--check]` | 重新產生 `SKILLS.md`（commit 時會自動跑） |
+| `bin/install.sh [--dry-run]` | 在本機建捷徑到 Claude Code / Codex，並啟用 `.githooks/` |
 | `bin/package.sh [名稱...]` | 打包 `dist/<名稱>.zip`，給 claude.ai 上傳 |
 
 需要 Python 3 和 PyYAML（`pip install pyyaml`）。

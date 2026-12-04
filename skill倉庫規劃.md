@@ -58,11 +58,14 @@ skill-stacks/                  ← 建議設成 private repo
 │       ├── ui-ux-pro-max/
 │       └── ...
 ├── skills.yaml                ← 每個 skill 要裝到哪些平台、從哪裡來
+├── SKILLS.md                  ← 給人看的 skill 清單，由 skills.yaml 自動產生
 ├── bin/
+│   ├── catalog.sh             ← 重新產生 SKILLS.md
 │   ├── install.sh             ← 依 skills.yaml 在本機建捷徑
 │   ├── package.sh             ← 產生 dist/<名稱>.zip
 │   ├── validate.sh            ← 檢查格式
-│   └── lib/skills.py          ← 三個腳本共用的程式，平常不用動
+│   └── lib/skills.py          ← 四個腳本共用的程式，平常不用動
+├── .githooks/pre-commit       ← commit 前自動更新 SKILLS.md
 ├── .github/workflows/
 │   ├── validate.yml           ← push 或開 PR 時檢查
 │   └── release.yml            ← 打 tag 時把 zip 放到 GitHub Release
@@ -100,13 +103,14 @@ skills/third-party/design/
 
 ### 3.2 `skills.yaml`：每個 skill 的設定
 
-記錄每個 skill 的三件事：
+記錄每個 skill 的四件事：
 
 | 欄位 | 意思 |
 |---|---|
 | `source` | 從哪來：`own` 或 `third-party`，要跟放的資料夾一致 |
 | `targets` | 要裝到哪些平台（見下表） |
 | `upstream` | 原始來源，`third-party` 一定要寫 |
+| `summary` | 一句話說明用途，一定要寫，會出現在 `SKILLS.md` |
 
 `targets` 有三個選項：
 
@@ -126,27 +130,23 @@ settings:
   codex_dir: ~/.agents/skills        # 規則 3：Codex 的安裝位置寫成設定值
 skills:
   character-sheet-prompt:
-    source: own
-    targets: [claude-ai]
-  storyboard-prompt:
+    summary: 把角色外貌和畫風轉成「角色設計圖」提示詞
     source: own
     targets: [claude-ai]
   design:
+    summary: 綜合設計：品牌識別、Logo、企業識別、簡報、橫幅、圖示
     source: third-party
     targets: [claude-ai, codex]      # Claude Code 靠 claude.ai 同步
     upstream: <原作者的 repo>          # claudekit
-  archify:
-    source: third-party
-    targets: [claude-code, codex]    # 要跑本機腳本，不上 claude.ai
-    upstream: https://github.com/tt-a1i/archify
 ```
 
-### 3.3 `bin/`：三個工具
+### 3.3 `bin/`：四個工具
 
 | 指令 | 什麼時候用 | 做什麼 |
 |---|---|---|
 | `bin/validate.sh` | 改完 skill 後 | 檢查格式（規則 4 列的項目） |
-| `bin/install.sh` | 第一次設定、換電腦、改了 `targets` 後 | 依 `skills.yaml` 建捷徑，指向倉庫裡的 skill |
+| `bin/catalog.sh` | 改了 `skills.yaml` 後（commit 時會自動跑） | 重新產生 `SKILLS.md`；加 `--check` 只檢查不寫入 |
+| `bin/install.sh` | 第一次設定、換電腦、改了 `targets` 後 | 依 `skills.yaml` 建捷徑，指向倉庫裡的 skill；順便啟用 `.githooks/` |
 | `bin/package.sh [名稱...]` | 要更新 claude.ai 時 | 打包成 `dist/<名稱>.zip`；不給名稱就打包所有 `targets` 含 `claude-ai` 的 |
 
 `install.sh` 的行為：
@@ -155,6 +155,11 @@ skills:
 - 從 `skills.yaml` 拿掉的 skill，會清掉它指向倉庫的舊捷徑
 - 加 `--dry-run` 只顯示要做什麼，不實際執行
 - 可以用環境變數 `CLAUDE_CODE_SKILLS_DIR`、`CODEX_SKILLS_DIR` 暫時改安裝位置
+
+`SKILLS.md` 怎麼保持最新：
+- 內容全部從 `skills.yaml` 產生，不要手動改
+- commit 時 `.githooks/pre-commit` 會自動重新產生並加進同一個 commit（`install.sh` 會設定 `git config core.hooksPath .githooks`）
+- 忘了也沒關係：`validate.sh` 會檢查 `SKILLS.md` 是否跟 `skills.yaml` 一致，GitHub Actions 會擋下沒同步的 push
 
 用捷徑的好處是 Claude Code 和 Codex 直接讀倉庫裡的檔案，`git pull` 拿到新版就馬上生效，不用再複製。
 
@@ -187,6 +192,8 @@ skills:
    - skill 放在 `own/` 或 `third-party/`，要跟 `skills.yaml` 的 `source` 一致
    - `third-party/` 的 skill 一定要有 `upstream`
    - 兩個資料夾裡不能有同名的 skill
+   - 每個 skill 都要有 `summary`
+   - `SKILLS.md` 要跟 `skills.yaml` 一致
 
 ---
 
@@ -217,7 +224,7 @@ skills:
 
 | 情境 | 做法 |
 |---|---|
-| 新增 skill | 放進 `skills/own/` 或 `skills/third-party/`，在 `skills.yaml` 登記，執行 `bin/validate.sh`，需要的話再執行 `bin/install.sh` |
+| 新增 skill | 放進 `skills/own/` 或 `skills/third-party/`，在 `skills.yaml` 登記（含 `summary`），commit 時 `SKILLS.md` 會自動更新，執行 `bin/validate.sh`，需要的話再執行 `bin/install.sh` |
 | 改 skill | 改完 push，Actions 會自動檢查 |
 | 更新本機 | `git pull`，Claude Code 和 Codex 馬上生效。需要的話重開 Codex |
 | 更新 claude.ai | `git tag vX.Y.Z && git push --tags`，到 GitHub Release 下載 zip 上傳，約 10 分鐘內同步回 Claude Code |

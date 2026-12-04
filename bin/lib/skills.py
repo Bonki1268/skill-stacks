@@ -59,6 +59,69 @@ def iter_files(path):
             yield p
 
 
+# ---------------------------------------------------------------- catalog
+
+CATALOG = "SKILLS.md"
+TARGET_LABELS = {"claude-ai": "claude.ai", "claude-code": "Claude Code", "codex": "Codex"}
+
+
+def _cell(text):
+    return str(text or "").replace("|", "\\|").replace("\n", " ").strip()
+
+
+def render_catalog(skills):
+    """SKILLS.md is generated from skills.yaml only, so the same input always gives the same file."""
+    def targets(meta):
+        return "、".join(TARGET_LABELS.get(t, t) for t in (meta.get("targets") or []))
+
+    def upstream(meta):
+        url = meta.get("upstream") or ""
+        short = re.sub(r"^https?://(www\.)?github\.com/", "", url).rstrip("/")
+        return f"[{short}]({url})" if url else ""
+
+    groups = {s: sorted((n, m or {}) for n, m in skills.items() if (m or {}).get("source") == s) for s in SOURCES}
+    lines = [
+        "# Skill 清單",
+        "",
+        "<!-- 這個檔案由 bin/catalog.sh 從 skills.yaml 產生，不要手動修改。 -->",
+        "",
+        f"倉庫目前管理 {len(skills)} 個 skill：自己寫的 {len(groups['own'])} 個，網路上抓的 {len(groups['third-party'])} 個。",
+        "",
+        "## 自己寫的（own）",
+        "",
+        "| Skill | 用途 | 安裝到 |",
+        "|---|---|---|",
+    ]
+    for n, m in groups["own"]:
+        lines.append(f"| [{n}](skills/own/{n}/SKILL.md) | {_cell(m.get('summary'))} | {targets(m)} |")
+    lines += [
+        "",
+        "## 網路上抓的（third-party）",
+        "",
+        "| Skill | 用途 | 安裝到 | 來源 |",
+        "|---|---|---|---|",
+    ]
+    for n, m in groups["third-party"]:
+        lines.append(f"| [{n}](skills/third-party/{n}/SKILL.md) | {_cell(m.get('summary'))} | {targets(m)} | {upstream(m)} |")
+    return "\n".join(lines) + "\n"
+
+
+def catalog(check):
+    _, skills = load_manifest()
+    path = ROOT / CATALOG
+    text = render_catalog(skills)
+    current = path.read_text(encoding="utf-8") if path.is_file() else None
+    if current == text:
+        print(f"= {CATALOG} 已是最新")
+        return 0
+    if check:
+        print(f"✗ {CATALOG} 沒有跟 skills.yaml 同步，請執行 bin/catalog.sh")
+        return 1
+    path.write_text(text, encoding="utf-8")
+    print(f"✓ 已更新 {CATALOG}")
+    return 0
+
+
 # ---------------------------------------------------------------- validate
 
 def validate():
@@ -83,6 +146,8 @@ def validate():
         bad = [t for t in targets if t not in TARGETS]
         if not targets or bad:
             err(f"{name}: targets 要從 {', '.join(TARGETS)} 裡選（目前是 {targets!r}）")
+        if not meta.get("summary"):
+            err(f"{name}: 要寫 summary（一句話說明用途，會出現在 SKILLS.md）")
         if source == "third-party" and not meta.get("upstream"):
             err(f"{name}: third-party 的 skill 一定要寫 upstream")
 
@@ -118,6 +183,11 @@ def validate():
                 m = ABS_PATH.search(line)
                 if m:
                     err(f"{name}: {f.relative_to(ROOT)}:{i} 有絕對路徑 {m.group(0)!r}，請改成相對路徑")
+
+    catalog_file = ROOT / CATALOG
+    current = catalog_file.read_text(encoding="utf-8") if catalog_file.is_file() else None
+    if current != render_catalog(skills):
+        err(f"{CATALOG} 沒有跟 skills.yaml 同步，請執行 bin/catalog.sh 後一起 commit")
 
     if errors:
         for e in errors:
@@ -213,7 +283,11 @@ def main():
     p.add_argument("--dry-run", action="store_true")
     p = sub.add_parser("package")
     p.add_argument("names", nargs="*")
+    p = sub.add_parser("catalog")
+    p.add_argument("--check", action="store_true")
     args = ap.parse_args()
+    if args.cmd == "catalog":
+        return catalog(args.check)
     if args.cmd == "validate":
         return validate()
     if args.cmd == "install":

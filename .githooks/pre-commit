@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# commit 前自動重新產生 SKILLS.md，有變就一起加進這次 commit。
+# 啟用：git config core.hooksPath .githooks（bin/install.sh 會自動設定）
+set -euo pipefail
+root="$(git rev-parse --show-toplevel)"
+if git diff --cached --name-only | grep -qE '^(skills\.yaml|skills/)'; then
+  python3 "$root/bin/lib/skills.py" catalog >/dev/null
+  git add "$root/SKILLS.md"
+fi
