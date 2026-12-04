@@ -7,6 +7,7 @@
 - `skills/own/`：自己寫的 skill
 - `skills/third-party/`：網路上抓的 skill（保留原 LICENSE，`skills.yaml` 一定要寫 `upstream`）
 - `skills.yaml`：每個 skill 的來源、用途和要裝到哪些平台
+- [`plugin-docs/`](plugin-docs/)：用 `/plugin` 安裝的 plugin 的功能說明（plugin 不收進倉庫，這裡只放說明）
 - [`SKILLS.md`](SKILLS.md)：給人看的 skill 清單，由 `skills.yaml` 自動產生，不要手動改
 
 ## 指令
