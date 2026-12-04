@@ -17,6 +17,10 @@ settings:
 
 skills:
   # ---- own：自己寫的 ----
+  design-mode:
+    summary: 設計類工作的總入口，判斷任務類型後依 playbook 分派給各個設計 skill，最後在畫面上驗收
+    source: own
+    targets: [claude-code, codex]
 
   # ---- third-party：網路上抓的 ----
   archify:

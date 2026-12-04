@@ -2,12 +2,13 @@
 
 <!-- 這個檔案由 bin/catalog.sh 從 skills.yaml 產生，不要手動修改。 -->
 
-倉庫目前管理 10 個 skill：自己寫的 0 個，網路上抓的 10 個。
+倉庫目前管理 11 個 skill：自己寫的 1 個，網路上抓的 10 個。
 
 ## 自己寫的（own）
 
 | Skill | 用途 | 安裝到 |
 |---|---|---|
+| [design-mode](skills/own/design-mode/SKILL.md) | 設計類工作的總入口，判斷任務類型後依 playbook 分派給各個設計 skill，最後在畫面上驗收 | Claude Code、Codex |
 
 ## 網路上抓的（third-party）
 
