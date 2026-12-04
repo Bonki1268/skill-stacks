@@ -61,11 +61,31 @@ skill-stacks/                  ← 建議設成 private repo
 ├── bin/
 │   ├── install.sh             ← 依 skills.yaml 在本機建捷徑
 │   ├── package.sh             ← 產生 dist/<名稱>.zip
-│   └── validate.sh            ← 檢查格式
-└── .github/workflows/
-    ├── validate.yml           ← push 或開 PR 時檢查
-    └── release.yml            ← 打 tag 時把 zip 放到 GitHub Release
+│   ├── validate.sh            ← 檢查格式
+│   └── lib/skills.py          ← 三個腳本共用的程式，平常不用動
+├── .github/workflows/
+│   ├── validate.yml           ← push 或開 PR 時檢查
+│   └── release.yml            ← 打 tag 時把 zip 放到 GitHub Release
+├── dist/                      ← 打包時才會出現，不會上傳 GitHub
+├── README.md                  ← 倉庫首頁的簡短說明
+├── .gitignore                 ← 不上傳的檔案（dist/、.DS_Store 等）
+└── skill倉庫規劃.md            ← 這份規劃書
 ```
+
+整個倉庫分成三塊：**skill 放哪裡**（`skills/`）、**設定寫在哪裡**（`skills.yaml`）、**工具在哪裡**（`bin/`、`.github/workflows/`）。
+
+### 3.1 `skills/`：放 skill 本體
+
+所有 skill 依來源分兩個資料夾，每個 skill 是一個資料夾，裡面至少有一個 `SKILL.md`：
+
+```
+skills/third-party/design/
+├── SKILL.md        ← 必要，開頭寫 name 和 description
+├── scripts/        ← 選用，skill 要執行的程式
+└── references/     ← 選用，參考資料
+```
+
+資料夾還沒放 skill 時，裡面的 `.gitkeep` 只是讓 Git 保留空資料夾。
 
 兩類分開放的原因：
 
@@ -78,7 +98,27 @@ skill-stacks/                  ← 建議設成 private repo
 
 安裝和打包時，平台看到的名稱還是 skill 資料夾名稱（例如 `design`），`own/`、`third-party/` 這一層只在倉庫裡用來分類，不會出現在 `~/.claude/skills/` 或 zip 裡。
 
-`skills.yaml` 範例：
+### 3.2 `skills.yaml`：每個 skill 的設定
+
+記錄每個 skill 的三件事：
+
+| 欄位 | 意思 |
+|---|---|
+| `source` | 從哪來：`own` 或 `third-party`，要跟放的資料夾一致 |
+| `targets` | 要裝到哪些平台（見下表） |
+| `upstream` | 原始來源，`third-party` 一定要寫 |
+
+`targets` 有三個選項：
+
+| 值 | 意思 |
+|---|---|
+| `claude-ai` | 打包成 zip 上傳 claude.ai，之後會自動同步回 Claude Code |
+| `claude-code` | 在 `~/.claude/skills/` 建捷徑 |
+| `codex` | 在 `~/.agents/skills/` 建捷徑 |
+
+最上面的 `settings` 寫各平台的安裝位置。**每加一個 skill，資料夾要放進去，這裡也要登記，兩邊都要有**，否則 `validate.sh` 會報錯。
+
+範例：
 
 ```yaml
 settings:
@@ -100,6 +140,30 @@ skills:
     targets: [claude-code, codex]    # 要跑本機腳本，不上 claude.ai
     upstream: https://github.com/tt-a1i/archify
 ```
+
+### 3.3 `bin/`：三個工具
+
+| 指令 | 什麼時候用 | 做什麼 |
+|---|---|---|
+| `bin/validate.sh` | 改完 skill 後 | 檢查格式（規則 4 列的項目） |
+| `bin/install.sh` | 第一次設定、換電腦、改了 `targets` 後 | 依 `skills.yaml` 建捷徑，指向倉庫裡的 skill |
+| `bin/package.sh [名稱...]` | 要更新 claude.ai 時 | 打包成 `dist/<名稱>.zip`；不給名稱就打包所有 `targets` 含 `claude-ai` 的 |
+
+`install.sh` 的行為：
+- `targets` 有 `claude-ai` 的不在 Claude Code 建捷徑（規則 1）
+- 遇到已經存在、而且不是捷徑的資料夾，會跳過並提醒，不會刪掉
+- 從 `skills.yaml` 拿掉的 skill，會清掉它指向倉庫的舊捷徑
+- 加 `--dry-run` 只顯示要做什麼，不實際執行
+- 可以用環境變數 `CLAUDE_CODE_SKILLS_DIR`、`CODEX_SKILLS_DIR` 暫時改安裝位置
+
+用捷徑的好處是 Claude Code 和 Codex 直接讀倉庫裡的檔案，`git pull` 拿到新版就馬上生效，不用再複製。
+
+腳本需要 Python 3 和 PyYAML（`pip install pyyaml`）。
+
+### 3.4 `.github/workflows/`：GitHub 自動做的事
+
+- **`validate.yml`**：每次 push 或開 PR，自動跑 `validate.sh` 和 `package.sh`。有錯會在 GitHub 上顯示紅色叉叉。
+- **`release.yml`**：push 一個 `v` 開頭的 tag（例如 `v1.0.0`），自動打包要上傳 claude.ai 的 skill，放到 GitHub Releases 頁面讓你下載。
 
 ---
 
@@ -153,9 +217,10 @@ skills:
 
 | 情境 | 做法 |
 |---|---|
+| 新增 skill | 放進 `skills/own/` 或 `skills/third-party/`，在 `skills.yaml` 登記，執行 `bin/validate.sh`，需要的話再執行 `bin/install.sh` |
 | 改 skill | 改完 push，Actions 會自動檢查 |
 | 更新本機 | `git pull`，Claude Code 和 Codex 馬上生效。需要的話重開 Codex |
-| 更新 claude.ai | 打 tag，到 GitHub Release 下載 zip 上傳，約 10 分鐘內同步回 Claude Code |
+| 更新 claude.ai | `git tag vX.Y.Z && git push --tags`，到 GitHub Release 下載 zip 上傳，約 10 分鐘內同步回 Claude Code |
 | 換電腦 | `git clone` 再執行 `bin/install.sh` |
 
 ---
