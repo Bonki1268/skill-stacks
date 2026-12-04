@@ -31,7 +31,7 @@ skills:
   ui-ux-pro-max:
     summary: UI/UX 設計知識庫：風格、配色、字型、無障礙、各種前端技術
     source: third-party
-    targets: [claude-ai, codex]      # 取代 claude.ai 上的舊同步版
+    targets: [claude-code, codex]
     upstream: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
   brand:
     summary: 品牌語氣、視覺識別、品牌規範檢查
@@ -56,17 +56,17 @@ skills:
   anything-frontend-art-direction:
     summary: 依畫面的主題和用途決定前端的配色、字型、間距與構圖
     source: third-party
-    targets: [claude-ai]
+    targets: [claude-code]
     upstream: https://github.com/RNA4219/anything-frontend-art-direction
   grill-me:
     summary: 用設計樹一輪輪追問，把計畫或想法問到清楚為止（已併入原本的 grilling）
     source: third-party
-    targets: [claude-ai]
+    targets: [claude-code]
     upstream: https://github.com/mattpocock/skills
   sepia:
     summary: 把 AI 寫的文字改得像人寫的，涵蓋小說和各種專業文件
     source: third-party
-    targets: [claude-ai]
+    targets: [claude-code]
     upstream: https://github.com/Nanako0129/sepia
   design-taste-frontend:
     summary: 給網站設計美術方向和參考圖，做完用瀏覽器檢查成品（taste-skill，需 Node 22+ 和 Chrome）
