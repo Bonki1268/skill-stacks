@@ -66,3 +66,18 @@ skills:
     source: third-party
     targets: [claude-code, codex]
     upstream: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+  anything-frontend-art-direction:
+    summary: 依畫面的主題和用途決定前端的配色、字型、間距與構圖
+    source: third-party
+    targets: [claude-ai]
+    upstream: https://github.com/RNA4219/anything-frontend-art-direction
+  grill-me:
+    summary: 用設計樹一輪輪追問，把計畫或想法問到清楚為止（已併入原本的 grilling）
+    source: third-party
+    targets: [claude-ai]
+    upstream: https://github.com/mattpocock/skills
+  sepia:
+    summary: 把 AI 寫的文字改得像人寫的，涵蓋小說和各種專業文件
+    source: third-party
+    targets: [claude-ai]
+    upstream: https://github.com/Nanako0129/sepia
