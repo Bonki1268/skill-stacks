@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SKILLS_DIR = ROOT / "skills"
 SOURCES = ("own", "third-party")
 TARGETS = ("claude-ai", "claude-code", "codex")
-ABS_PATH = re.compile(r"~/\.(claude|codex|agents)\b|/Users/|/home/[a-z]", re.IGNORECASE)
+ABS_PATH = re.compile(r"~/\.(claude|codex|agents)\b|/Users/[a-z]|/home/[a-z]", re.IGNORECASE)
 TEXT_SUFFIXES = {".md", ".py", ".sh", ".js", ".mjs", ".cjs", ".ts", ".json", ".yaml", ".yml", ".txt", ".toml", ".html", ".css"}
 IGNORED_NAMES = {".DS_Store", ".gitkeep", "__pycache__", "node_modules"}
 

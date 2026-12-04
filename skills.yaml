@@ -13,12 +13,45 @@ settings:
   claude_code_dir: ~/.claude/skills
   codex_dir: ~/.agents/skills      # 規則 3：Codex 看不到 skill 的話改成 ~/.codex/skills
 
-skills: {}
-# 範例：
-#   character-sheet-prompt:
-#     source: own
-#     targets: [claude-ai]
-#   archify:
-#     source: third-party
-#     targets: [claude-code, codex]
-#     upstream: https://github.com/tt-a1i/archify
+skills:
+  # ---- own：自己寫的 ----
+  character-sheet-prompt:
+    source: own
+    targets: [claude-ai]
+  storyboard-prompt:
+    source: own
+    targets: [claude-ai]
+
+  # ---- third-party：網路上抓的 ----
+  archify:
+    source: third-party
+    targets: [claude-code, codex]    # 要跑本機腳本，不上 claude.ai
+    upstream: https://github.com/tt-a1i/archify
+  design:
+    source: third-party
+    targets: [claude-ai, codex]      # Claude Code 靠 claude.ai 同步
+    upstream: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+  ui-ux-pro-max:
+    source: third-party
+    targets: [claude-ai, codex]      # 取代 claude.ai 上的舊同步版
+    upstream: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+  banner-design:
+    source: third-party
+    targets: [claude-code, codex]
+    upstream: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+  brand:
+    source: third-party
+    targets: [claude-code, codex]
+    upstream: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+  design-system:
+    source: third-party
+    targets: [claude-code, codex]
+    upstream: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+  slides:
+    source: third-party
+    targets: [claude-code, codex]
+    upstream: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+  ui-styling:
+    source: third-party
+    targets: [claude-code, codex]
+    upstream: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
